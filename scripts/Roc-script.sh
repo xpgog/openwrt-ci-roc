@@ -308,12 +308,26 @@ fi
 #  clone_repository https://github.com/NONGFAH/luci-app-athena-led main package/luci-app-athena-led
 #  chmod +x package/luci-app-athena-led/root/etc/init.d/athena_led package/luci-app-athena-led/root/usr/sbin/athena-led
 #fi
-if package_enabled luci-app-athena-led luci-i18n-athena-led-zh-cn; then
-  rm -rf feeds/luci/applications/luci-app-athena-led package/luci-app-athena-led /tmp/athena-led-repo
+if package_enabled luci-app-athena-led; then
+  # 1. 清理可能存在的旧版同名目录，防止冲突
+  rm -rf feeds/luci/applications/luci-app-athena-led \
+         feeds/packages/utils/athena-led \
+         package/luci-app-athena-led \
+         package/athena-led \
+         /tmp/athena-led-repo
+
+  # 2. 克隆新版仓库到临时目录
   clone_repository https://github.com/unraveloop/JDC-AX6600-Athena-LED-Controller main /tmp/athena-led-repo
+
+  # 3. 提取包含 Makefile 的两个核心包目录到 package/ 下
+  mv /tmp/athena-led-repo/athena-led package/athena-led
   mv /tmp/athena-led-repo/luci-app-athena-led package/luci-app-athena-led
+
+  # 4. 清理临时目录
   rm -rf /tmp/athena-led-repo
-  chmod +x package/luci-app-athena-led/root/etc/init.d/* package/luci-app-athena-led/root/usr/sbin/* 2>/dev/null || true
+
+  # 5. 递归赋予启动脚本与程序可执行权限
+  find package/athena-led package/luci-app-athena-led -type f \( -path "*/init.d/*" -o -path "*/sbin/*" -o -path "*/bin/*" \) -exec chmod +x {} + 2>/dev/null || true
 fi
 
 
