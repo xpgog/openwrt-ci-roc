@@ -304,10 +304,18 @@ if package_enabled luci-app-gecoosac gecoosac; then
   clone_repository https://github.com/laipeng668/luci-app-gecoosac main package/luci-app-gecoosac
 fi
 
+#if package_enabled luci-app-athena-led luci-i18n-athena-led-zh-cn; then
+#  clone_repository https://github.com/NONGFAH/luci-app-athena-led main package/luci-app-athena-led
+#  chmod +x package/luci-app-athena-led/root/etc/init.d/athena_led package/luci-app-athena-led/root/usr/sbin/athena-led
+#fi
 if package_enabled luci-app-athena-led luci-i18n-athena-led-zh-cn; then
-  clone_repository https://github.com/NONGFAH/luci-app-athena-led main package/luci-app-athena-led
-  chmod +x package/luci-app-athena-led/root/etc/init.d/athena_led package/luci-app-athena-led/root/usr/sbin/athena-led
+  rm -rf feeds/luci/applications/luci-app-athena-led package/luci-app-athena-led /tmp/athena-led-repo
+  clone_repository https://github.com/unraveloop/JDC-AX6600-Athena-LED-Controller main /tmp/athena-led-repo
+  mv /tmp/athena-led-repo/luci-app-athena-led package/luci-app-athena-led
+  rm -rf /tmp/athena-led-repo
+  chmod +x package/luci-app-athena-led/root/etc/init.d/* package/luci-app-athena-led/root/usr/sbin/* 2>/dev/null || true
 fi
+
 
 ### PassWall & OpenClash ###
 
