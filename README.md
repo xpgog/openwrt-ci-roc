@@ -8,7 +8,10 @@
 - **本固件禁止用于任何商业用途，请务必严格遵守国家互联网使用相关法律规定！**
 
 ## 项目说明
-- 默认管理地址：**`192.168.2.1`**，默认用户：**`root`**，默认密码：**`none`**
+- 来源 https://github.com/laipeng668/openwrt-ci-roc
+- 主要变动是改了 LED显示应用，换了主题，加了博通USB蓝牙驱动
+- 个人使用
+- 默认管理地址：**`10.0.1.1`**，默认用户：**`root`**，默认密码：**`none`**
 - [云编译来源](https://github.com/haiibo/OpenWrt) [视频教程](https://www.youtube.com/watch?v=6j4ofS0GT38) [问题合集](https://github.com/LiBwrt/openwrt-6.x/issues)
 
 ## 仓库说明
