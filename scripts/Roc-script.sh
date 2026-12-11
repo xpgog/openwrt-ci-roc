@@ -357,3 +357,8 @@ fi
 
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
+
+# 1. 下载博通 BCM20702 (0a5c:21e2) 蓝牙芯片固件并放入固件镜像目录
+mkdir -p files/lib/firmware/brcm package/base-files/files/lib/firmware/brcm
+curl -fL "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/brcm/BCM20702A1-0a5c-21e2.hcd" -o files/lib/firmware/brcm/BCM20702A1-0a5c-21e2.hcd || true
+cp -f files/lib/firmware/brcm/BCM20702A1-0a5c-21e2.hcd package/base-files/files/lib/firmware/brcm/ 2>/dev/null || true
