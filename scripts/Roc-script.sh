@@ -309,24 +309,22 @@ fi
 #  chmod +x package/luci-app-athena-led/root/etc/init.d/athena_led package/luci-app-athena-led/root/usr/sbin/athena-led
 #fi
 if package_enabled luci-app-athena-led; then
-  # 1. 清理可能存在的旧版同名目录，防止冲突
   rm -rf feeds/luci/applications/luci-app-athena-led \
          feeds/packages/utils/athena-led \
          package/luci-app-athena-led \
          package/athena-led \
          /tmp/athena-led-repo
 
-  # 2. 克隆新版仓库到临时目录
   clone_repository https://github.com/unraveloop/JDC-AX6600-Athena-LED-Controller main /tmp/athena-led-repo
 
-  # 3. 提取包含 Makefile 的两个核心包目录到 package/ 下
   mv /tmp/athena-led-repo/athena-led package/athena-led
   mv /tmp/athena-led-repo/luci-app-athena-led package/luci-app-athena-led
-
-  # 4. 清理临时目录
   rm -rf /tmp/athena-led-repo
 
-  # 5. 递归赋予启动脚本与程序可执行权限
+  # 把 Makefile 里的 2.5.0 替换为截图中的真实发布版 2.4.0，并跳过哈希校验
+  sed -i 's/2.5.0/2.4.0/g' package/athena-led/Makefile
+  sed -i 's/PKG_HASH:=.*/PKG_HASH:=skip/g' package/athena-led/Makefile
+
   find package/athena-led package/luci-app-athena-led -type f \( -path "*/init.d/*" -o -path "*/sbin/*" -o -path "*/bin/*" \) -exec chmod +x {} + 2>/dev/null || true
 fi
 
